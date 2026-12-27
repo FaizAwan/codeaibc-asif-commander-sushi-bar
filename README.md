@@ -1,2 +1,5 @@
-# codeaibc-asif-commander-sushi-bar
-commander-sushi-bar by Asif
+# commander-sushi-bar
+
+Built by **Asif** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/asif/commander-sushi-bar/

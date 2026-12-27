@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER SUSHI BAR — Commander City</title>
+<meta name="description" content="Premium Japanese sushi bar in Commander City. Omakase platters, nigiri, sashimi and dragon rolls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="__IMG0__">
+<style>
+:root{
+ --black:#070505;--panel:#100b0b;--panel2:#171010;--red:#d90429;--red2:#ff2a44;
+ --gold:#c9a24b;--gold2:#ecd28a;--cream:#f4ead6;--muted:#b8a996;--line:rgba(201,162,75,.28);
+ --bottom:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--cream);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,44px);background:linear-gradient(#070505e8,#07050500)}
+.brand{font-family:Cinzel,serif;font-weight:700;letter-spacing:.22em;font-size:clamp(12px,2.4vw,16px);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--red2);font-weight:700}
+.brand span{color:var(--gold2)}
+.navlinks{display:flex;gap:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.navlinks a{text-decoration:none;color:var(--muted);padding:12px 2px}
+.navlinks a:hover{color:var(--cream)}
+.cartbtn{background:#140d0dcc;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:10px 18px;letter-spacing:.12em;font-size:12px;text-transform:uppercase;backdrop-filter:blur(8px)}
+.cartbtn strong{background:var(--red);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
+@media(max-width:720px){.navlinks{display:none}}
+
+/* PINNED HERO */
+.hero{height:340vh;position:relative}
+.sticky{position:sticky;top:0;height:100dvh;min-height:560px;overflow:hidden;display:grid;place-items:center;background:
+ radial-gradient(60% 50% at 50% 46%,#3d0710 0%,#160507 45%,var(--black) 78%)}
+.sun{position:absolute;margin-top:20vh;width:min(72vmin,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff4257,var(--red) 55%,#7d0216);opacity:.9;will-change:transform;box-shadow:0 0 120px #d9042955}
+.ring{position:absolute;margin-top:20vh;width:min(88vmin,780px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,162,75,.45);will-change:transform}
+.ring.r2{width:min(102vmin,900px);border-color:rgba(201,162,75,.16)}
+.giant{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10.5vh;text-align:center;pointer-events:none;z-index:1}
+.giant .top{font-family:Cinzel,serif;letter-spacing:.55em;text-indent:.55em;font-size:clamp(13px,2.6vw,24px);color:var(--gold2)}
+.giant h1{margin:0;font-weight:900;line-height:.82;letter-spacing:-.02em;font-size:clamp(76px,19vw,300px);color:transparent;-webkit-text-stroke:2px rgba(244,234,214,.85);will-change:transform,opacity}
+.giant h1 .fill{color:var(--cream);-webkit-text-stroke:0}
+.giant .bar{font-family:Cinzel,serif;letter-spacing:1.1em;text-indent:1.1em;font-size:clamp(14px,3vw,28px);color:var(--cream)}
+.kanji{position:absolute;top:16%;writing-mode:vertical-rl;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,5vw,54px);letter-spacing:.35em;color:rgba(236,210,138,.75);z-index:3}
+.kanji.l{left:clamp(10px,4vw,56px)} .kanji.r{right:clamp(10px,4vw,56px);color:rgba(255,42,68,.8)}
+.platterwrap{position:relative;z-index:2;width:min(94vw,760px);will-change:transform;filter:drop-shadow(0 50px 70px rgba(0,0,0,.85))}
+.platterwrap img{width:100%;border-radius:50%}
+.floaty{position:absolute;z-index:3;width:clamp(150px,26vw,330px);will-change:transform,opacity;filter:drop-shadow(0 30px 35px rgba(0,0,0,.8));pointer-events:none}
+.floaty.salmon{left:1.5vw;top:54%;width:clamp(140px,21vw,300px)}
+.floaty.tuna{right:2vw;top:14%;width:clamp(130px,19vw,260px)}
+.floaty.dragon{right:1.5vw;top:60%;width:clamp(160px,24vw,340px)}
+.caption{position:absolute;z-index:4;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 18px));transform:translateX(-50%);width:min(92vw,680px);text-align:center}
+.caption p{margin:0 0 14px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,4.4vw,32px);color:var(--cream);text-shadow:0 2px 20px #000;min-height:1.3em}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta.on{opacity:1;transform:none;pointer-events:auto}
+.btn{border:0;border-radius:999px;padding:14px 28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn.red{background:linear-gradient(135deg,var(--red2),#8f0219);color:#fff;box-shadow:0 14px 34px #d9042944}
+.btn.ghost{background:#00000088;color:var(--gold2);border:1px solid var(--line)}
+.scrollhint{position:absolute;z-index:4;top:78px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.progress{position:absolute;z-index:5;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));width:0}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);background:#0c0707;overflow:hidden;padding:14px 0}
+.marquee div{display:flex;gap:44px;width:max-content;animation:slide 26s linear infinite;font-family:Cinzel,serif;letter-spacing:.3em;font-size:13px;color:var(--gold2);white-space:nowrap}
+.marquee i{color:var(--red2);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px);max-width:1400px;margin:auto}
+.kicker{color:var(--red2);letter-spacing:.34em;text-transform:uppercase;font-size:12px;font-weight:800}
+h2{font-size:clamp(40px,8vw,92px);line-height:.95;margin:12px 0 14px;font-weight:900;letter-spacing:-.02em}
+h2 em{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--gold2)}
+.lead{color:var(--muted);max-width:620px;line-height:1.7;font-size:16px}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--cream);font-size:20px}
+
+/* DRAG MENU */
+.rail{margin:36px calc(-1*clamp(18px,5vw,64px)) 0;padding:10px clamp(18px,5vw,64px) 26px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:linear-gradient(165deg,var(--panel2),#0a0606);border:1px solid #2a1c16;border-radius:26px;padding:22px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d9042938,transparent 70%);top:-90px;right:-70px}
+.card .tag{position:relative;display:inline-block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.card img{position:relative;height:205px;width:100%;object-fit:contain;margin:14px 0 6px;filter:drop-shadow(0 22px 24px rgba(0,0,0,.75));pointer-events:none}
+.card img.cover{object-fit:cover;border-radius:50%;width:205px;margin-inline:auto}
+.card h3{margin:8px 0 6px;font-size:24px}
+.card p{color:var(--muted);line-height:1.6;font-size:14px;min-height:44px;margin:0}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.price{font-weight:900;font-size:19px;color:var(--gold2)}
+.price small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.add{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800}
+.add:active{transform:scale(.96)}
+.demonote{color:var(--muted);font-size:13px;margin-top:6px}
+.demonote b{color:var(--gold2)}
+
+/* BUILDER */
+.builder{background:linear-gradient(180deg,#0d0607,#070505);border-block:1px solid var(--line);max-width:none}
+.builder .inner{max-width:1400px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.platebox{position:relative;display:grid;place-items:center}
+.plate{width:min(88vw,540px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 42% 36%,#2b2222,#141010 58%,#090707);border:1px solid #3a2a20;box-shadow:inset 0 0 0 18px #0d0a0a,inset 0 0 80px #000,0 40px 80px rgba(0,0,0,.7)}
+.plate:before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(201,162,75,.35)}
+.plate img{position:absolute;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(0,0,0,.8));transition:.45s cubic-bezier(.2,.9,.3,1.3)}
+.p-salmon{width:58%;left:6%;top:12%}
+.p-tuna{width:52%;right:4%;top:16%}
+.p-dragon{width:72%;left:14%;bottom:8%}
+.platecount{position:absolute;bottom:-8px;background:#140d0d;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:800;letter-spacing:.08em}
+.platecount b{color:var(--gold2)}
+.sizes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.chip{background:var(--panel);color:var(--muted);border:1px solid #33241d;border-radius:999px;padding:12px 20px;font-weight:800}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.pick{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #241813}
+.pick img{width:84px;height:62px;object-fit:contain}
+.pick h3{margin:0 0 4px;font-size:18px}
+.pick p{margin:0;color:var(--muted);font-size:13px}
+.qty{margin-left:auto;display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--cream);font-size:20px}
+.qty b{min-width:26px;text-align:center;font-size:18px}
+.totalrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;flex-wrap:wrap}
+.totalrow .t{font-size:14px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.totalrow .t b{display:block;font-size:34px;color:var(--gold2);letter-spacing:0}
+
+/* OMAKASE */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.step{border-top:2px solid var(--red);padding:24px 4px}
+.step .no{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.3em}
+.step h3{font-size:24px;margin:12px 0 8px}
+.step p{color:var(--muted);line-height:1.7;margin:0}
+.reserve{margin-top:54px;background:linear-gradient(140deg,#180a0c,#0b0606);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.1fr 1.4fr;gap:34px}
+.reserve h3{font-size:clamp(28px,4vw,44px);margin:0 0 10px}
+.reserve p{color:var(--muted);line-height:1.7}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:grid;gap:8px}
+input,select{background:#070505;border:1px solid #38271f;color:var(--cream);border-radius:14px;padding:14px;min-height:50px;width:100%}
+form .btn{grid-column:1/-1;justify-content:center}
+.confirm{grid-column:1/-1;display:none;border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.7;color:var(--gold2);background:#00000066}
+.confirm.on{display:block}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:64px clamp(18px,5vw,64px) calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+footer .big{font-weight:900;font-size:clamp(42px,10vw,120px);line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(201,162,75,.65)}
+footer p{color:var(--muted);line-height:1.8}
+
+/* CART DRAWER */
+.scrim{position:fixed;inset:0;background:#000a;z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:90;top:0;right:0;height:100dvh;width:min(430px,94vw);background:#100909;border-left:1px solid var(--line);transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.25,1),visibility 0s .38s;display:flex;flex-direction:column;padding:24px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.25,1)}
+.drawer h3{margin:0;font-size:28px}
+.drawer .sub{color:var(--muted);font-size:13px;margin:6px 0 18px}
+.dhead{display:flex;justify-content:space-between;align-items:start}
+.close{width:46px;height:46px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--cream);font-size:18px}
+.items{flex:1;overflow:auto;display:grid;gap:14px;align-content:start}
+.item{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid #2a1c16;border-radius:18px;padding:14px}
+.item img{width:74px;height:56px;object-fit:contain}
+.item h4{margin:0 0 4px;font-size:16px}
+.item p{margin:0;color:var(--gold2);font-weight:800;font-size:14px}
+.item .qty button{width:38px;height:38px}
+.empty{color:var(--muted);text-align:center;padding:50px 10px;line-height:1.8}
+.dfoot{border-top:1px solid var(--line);padding-top:18px}
+.dfoot .row{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin-bottom:14px}
+.dfoot .btn{width:100%;justify-content:center}
+.toast{position:fixed;z-index:100;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--cream);color:#160b0b;font-weight:800;border-radius:999px;padding:14px 24px;transition:.35s;box-shadow:0 18px 40px #000c;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:860px){
+ .builder .inner,.reserve{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .platterwrap{width:98vw}
+ .floaty.salmon{left:2vw;top:55%;width:37vw}
+ .floaty.tuna{right:2vw;top:15%;width:34vw}
+ .floaty.dragon{right:2vw;top:63%;width:41vw}
+ .giant{padding-top:11vh}
+ .giant h1{font-size:20.5vw}
+ .kanji{top:15%}
+ form{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .marquee div{animation:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <a class="brand" href="#top">COMMANDER <b>SUSHI</b> <span>BAR</span></a>
+ <div class="navlinks">
+  <a href="#menu">Menu</a><a href="#builder">Platter Builder</a><a href="#omakase">Omakase</a><a href="#reserve">Reserve</a>
+ </div>
+ <button class="cartbtn" id="openCart" aria-label="Open cart">Cart<strong id="cartCount">0</strong></button>
+</nav>
+
+<!-- PINNED SCROLL DIVE -->
+<header class="hero" id="top">
+ <div class="sticky" id="sticky">
+  <div class="sun" id="sun"></div>
+  <div class="ring" id="ring1"></div><div class="ring r2" id="ring2"></div>
+  <div class="giant" id="giant">
+   <div class="top">COMMANDER CITY</div>
+   <h1><span class="fill">SU</span>SHI</h1>
+   <div class="bar">BAR</div>
+  </div>
+  <div class="kanji l">寿司</div><div class="kanji r">匠</div>
+  <img class="floaty salmon" id="fSalmon" src="__IMG1__" alt="Salmon nigiri with gold leaf">
+  <img class="floaty tuna" id="fTuna" src="__IMG2__" alt="Tuna sashimi with gold leaf">
+  <div class="platterwrap" id="platter">
+   <img src="__IMG0__" alt="Commander omakase sushi platter with nigiri, sashimi and dragon rolls" fetchpriority="high">
+  </div>
+  <img class="floaty dragon" id="fDragon" src="__IMG3__" alt="Dragon maki roll with avocado">
+  <div class="scrollhint" id="hint">Scroll — dive into the platter</div>
+  <div class="caption">
+   <p id="caption">An evening counter. Twelve seats. One master.</p>
+   <div class="cta" id="cta">
+    <a class="btn red" href="#menu">Explore the Menu</a>
+    <a class="btn ghost" href="#builder">Build Your Platter</a>
+   </div>
+  </div>
+  <div class="progress" id="progress"></div>
+ </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<!-- DRAG MENU -->
+<section id="menu">
+ <div class="headrow">
+  <div>
+   <div class="kicker">The Menu — Drag</div>
+   <h2>Cut fresh.<br><em>Served in silence.</em></h2>
+   <p class="lead">Drag the rail, or use the arrows. Nigiri, sashimi and signature rolls from the chef's counter in Commander City.</p>
+   <p class="demonote"><b>Demo menu — all prices in PKR.</b></p>
+  </div>
+  <div class="arrows">
+   <button id="prev" aria-label="Previous dishes">←</button>
+   <button id="next" aria-label="Next dishes">→</button>
+  </div>
+ </div>
+ <div class="rail" id="rail"></div>
+</section>
+
+<!-- PLATTER BUILDER -->
+<section class="builder" id="builder">
+ <div class="inner">
+  <div class="platebox">
+   <div class="plate" aria-hidden="true">
+    <img class="p-salmon" id="pSalmon" src="__IMG1__" alt="">
+    <img class="p-tuna" id="pTuna" src="__IMG2__" alt="">
+    <img class="p-dragon" id="pDragon" src="__IMG3__" alt="">
+   </div>
+   <div class="platecount"><b id="pieceCount">0</b> pieces on your platter</div>
+  </div>
+  <div>
+   <div class="kicker">Platter Builder</div>
+   <h2>Compose<br><em>your platter.</em></h2>
+   <p class="lead">Choose a size, then add pieces. The plate fills as you build. Demo prices in PKR.</p>
+   <div class="sizes" id="sizes" role="group" aria-label="Platter size">
+    <button class="chip" data-size="8" data-base="0">8 pc · Solo</button>
+    <button class="chip on" data-size="16" data-base="0">16 pc · For Two</button>
+    <button class="chip" data-size="24" data-base="0">24 pc · The Table</button>
+   </div>
+   <div id="picks"></div>
+   <div class="totalrow">
+    <div class="t">Platter total<b id="builderTotal">PKR 0</b></div>
+    <button class="btn red" id="addPlatter">Add Platter to Cart</button>
+   </div>
+   <p class="demonote" id="builderMsg">Add at least one piece to begin.</p>
+  </div>
+ </div>
+</section>
+
+<!-- OMAKASE -->
+<section id="omakase">
+ <div class="kicker">Omakase — Chef's Counter</div>
+ <h2>Leave it<br><em>to the master.</em></h2>
+ <p class="lead">No menu, no decisions. Twelve courses chosen at the counter, cut to order, served one piece at a time.</p>
+ <div class="steps">
+  <div class="step"><div class="no">01 — ARRIVE</div><h3>Take your seat</h3><p>Twelve seats at a black stone counter. Warm towel, cold tea, the board already gleaming.</p></div>
+  <div class="step"><div class="no">02 — TRUST</div><h3>Course by course</h3><p>Salmon, tuna, eel, uni when the market allows. Each piece seasoned by the chef — no soy needed.</p></div>
+  <div class="step"><div class="no">03 — FINISH</div><h3>The last bite</h3><p>Tamago, miso, and a quiet bow. You leave knowing exactly why people whisper about this counter.</p></div>
+ </div>
+
+ <div class="reserve" id="reserve">
+  <div>
+   <h3>Reserve the counter</h3>
+   <p>Evenings only, two seatings. This is a demo reservation preview — it shows your request on screen, nothing is sent.</p>
+   <p><b style="color:var(--gold2)">Commander City</b> · Tue–Sun · 6 PM – 11 PM</p>
+  </div>
+  <form id="resForm">
+   <label>Name<input id="rName" required placeholder="Your name" autocomplete="name"></label>
+   <label>Guests
+    <select id="rGuests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>6 guests</option><option>Full counter — 12</option></select>
+   </label>
+   <label>Date<input id="rDate" type="date" required></label>
+   <label>Seating
+    <select id="rTime"><option>6:30 PM</option><option>8:00 PM</option><option>9:30 PM</option></select>
+   </label>
+   <button class="btn red" type="submit">Preview Reservation</button>
+   <div class="confirm" id="resConfirm" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="big">COMMANDER<br>SUSHI BAR</div>
+ <p>Commander City · Chef's counter &amp; platters<br>Demo website — menu and prices in PKR are for preview only.</p>
+</footer>
+
+<!-- CART -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+ <div class="dhead">
+  <div><h3>Your Order</h3><p class="sub">Demo cart — prices in PKR, no payment taken.</p></div>
+  <button class="close" id="closeCart" aria-label="Close cart">✕</button>
+ </div>
+ <div class="items" id="items"></div>
+ <div class="dfoot">
+  <div class="row"><span>Total</span><span id="cartTotal">PKR 0</span></div>
+  <button class="btn red" id="checkout">Place Demo Order</button>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return "PKR "+n.toLocaleString("en-PK")};
+
+/* ---------- pinned scroll dive ---------- */
+var hero=$("#top"),platter=$("#platter"),giant=$("#giant"),sun=$("#sun"),
+ ring1=$("#ring1"),ring2=$("#ring2"),caption=$("#caption"),cta=$("#cta"),
+ hint=$("#hint"),progress=$("#progress"),
+ fS=$("#fSalmon"),fT=$("#fTuna"),fD=$("#fDragon");
+var lines=[
+ [0,"An evening counter. Twelve seats. One master."],
+ [.32,"Scroll closer — salmon, tuna, gold leaf."],
+ [.62,"Every piece cut to order, never before."],
+ [.86,"Commander Sushi Bar. Commander City."]
+];
+var ticking=false;
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function ease(t){return t*t*(3-2*t)}
+function render(){
+ ticking=false;
+ var r=hero.getBoundingClientRect();
+ var total=hero.offsetHeight-window.innerHeight;
+ var p=clamp(-r.top/total), e=ease(p);
+ var scale=.66+e*2.0;
+ platter.style.transform="translateY("+(11+e*5)+"vh) rotate("+(-7+e*24)+"deg) scale("+scale+")";
+ platter.style.opacity=p>.93?String(1-(p-.93)/.07*.25):"1";
+ giant.style.transform="scale("+(1+e*.55)+") translateY("+(-e*9)+"vh)";
+ giant.style.opacity=String(1-e*.88);
+ sun.style.transform="scale("+(1+e*1.7)+")";
+ sun.style.opacity=String(.9-e*.55);
+ ring1.style.transform="scale("+(1+e*.8)+") rotate("+(e*40)+"deg)";
+ ring2.style.transform="scale("+(1+e*.5)+") rotate("+(-e*30)+"deg)";
+ var out=clamp(p*1.6);
+ fS.style.transform="translate("+(-out*38)+"vw,"+(out*10)+"vh) rotate("+(-out*18)+"deg)";
+ fT.style.transform="translate("+(out*38)+"vw,"+(-out*12)+"vh) rotate("+(out*16)+"deg)";
+ fD.style.transform="translate("+(out*42)+"vw,"+(out*14)+"vh) rotate("+(out*14)+"deg)";
+ fS.style.opacity=fT.style.opacity=fD.style.opacity=String(1-out);
+ hint.style.opacity=String(1-clamp(p*5));
+ progress.style.width=(p*100)+"%";
+ var txt=lines[0][1];
+ for(var i=0;i<lines.length;i++){if(p>=lines[i][0])txt=lines[i][1]}
+ if(caption.textContent!==txt)caption.textContent=txt;
+ cta.classList.toggle("on",p>.8);
+}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",onScroll);
+render();
+
+/* cursor tilt on hero (desktop) */
+$("#sticky").addEventListener("pointermove",function(ev){
+ if(ev.pointerType!=="mouse")return;
+ var x=(ev.clientX/innerWidth-.5),y=(ev.clientY/innerHeight-.5);
+ fS.style.translate=(x*-18)+"px "+(y*-14)+"px";
+ fT.style.translate=(x*16)+"px "+(y*12)+"px";
+ fD.style.translate=(x*20)+"px "+(y*-10)+"px";
+});
+
+/* marquee */
+var words="OMAKASE <i>◆</i> NIGIRI <i>◆</i> SASHIMI <i>◆</i> DRAGON ROLL <i>◆</i> COMMANDER CITY <i>◆</i> CHEF'S COUNTER <i>◆</i> ";
+$("#marquee").innerHTML="<span>"+words.repeat(3)+"</span><span>"+words.repeat(3)+"</span>";
+
+/* ---------- menu + cart ---------- */
+var MENU=[
+ {id:"salmon",name:"Salmon Nigiri · Gold",tag:"Nigiri · 2 pc",img:"__IMG1__",price:1450,desc:"Fresh salmon over warm seasoned rice, finished with gold leaf."},
+ {id:"dragon",name:"Dragon Roll",tag:"Signature · 8 pc",img:"__IMG3__",price:2850,desc:"Eel and cucumber under avocado scales, tobiko and sweet glaze."},
+ {id:"tuna",name:"Ruby Tuna Sashimi",tag:"Sashimi · 5 pc",img:"__IMG2__",price:2450,desc:"Thick-cut tuna on shiso, gold leaf, served ice-cold and clean."},
+ {id:"platter",name:"Commander Omakase Platter",tag:"For Two · 18 pc",img:"__IMG0__",price:7950,cover:true,desc:"Nigiri, sashimi and dragon rolls on black slate. The full counter, on one stone."},
+ {id:"salmon2",name:"Salmon Lover's Pair",tag:"Nigiri · 4 pc",img:"__IMG1__",price:2650,desc:"Double salmon nigiri for the ones who came only for this."},
+ {id:"dragon2",name:"Avocado Eel Maki",tag:"Maki · 8 pc",img:"__IMG3__",price:2350,desc:"Smoky eel, crisp cucumber, avocado, sesame and tobiko crunch."},
+ {id:"tuna2",name:"Tuna Tataki Cut",tag:"Sashimi · 5 pc",img:"__IMG2__",price:2250,desc:"Ruby tuna, cut thick, kissed with citrus and gold."},
+ {id:"chef",name:"Chef's Selection Stone",tag:"Omakase · 12 pc",img:"__IMG0__",price:5950,cover:true,desc:"Whatever the master is proudest of tonight, arranged on slate."}
+];
+var cart={};
+var rail=$("#rail");
+rail.innerHTML=MENU.map(function(m){
+ return '<article class="card"><span class="tag">'+m.tag+'</span>'+
+ '<img class="'+(m.cover?"cover":"")+'" src="'+m.img+'" alt="'+m.name+'" loading="lazy">'+
+ '<h3>'+m.name+'</h3><p>'+m.desc+'</p>'+
+ '<div class="cardfoot"><div class="price"><small>Demo price</small>'+fmt(m.price)+'</div>'+
+ '<button class="add" data-add="'+m.id+'">Add +</button></div></article>';
+}).join("");
+
+/* drag rail */
+var down=false,startX=0,startL=0,moved=false;
+rail.addEventListener("pointerdown",function(e){down=true;moved=false;startX=e.clientX;startL=rail.scrollLeft;rail.classList.add("dragging")});
+addEventListener("pointermove",function(e){
+ if(!down)return;
+ var dx=e.clientX-startX;
+ if(Math.abs(dx)>6)moved=true;
+ rail.scrollLeft=startL-dx;
+});
+addEventListener("pointerup",function(){down=false;rail.classList.remove("dragging")});
+rail.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+$("#next").onclick=function(){rail.scrollBy({left:370,behavior:"smooth"})};
+$("#prev").onclick=function(){rail.scrollBy({left:-370,behavior:"smooth"})};
+
+/* ---------- platter builder ---------- */
+var PICKS=[
+ {id:"b-salmon",name:"Salmon Nigiri",note:"2 pc per serving",img:"__IMG1__",price:1450,pieces:2,plate:"#pSalmon"},
+ {id:"b-tuna",name:"Tuna Sashimi",note:"3 pc per serving",img:"__IMG2__",price:1650,pieces:3,plate:"#pTuna"},
+ {id:"b-dragon",name:"Dragon Roll",note:"4 pc per serving",img:"__IMG3__",price:1550,pieces:4,plate:"#pDragon"}
+];
+var pickQty={"b-salmon":2,"b-tuna":1,"b-dragon":2};
+var sizeBase=0,sizePc=16;
+$("#picks").innerHTML=PICKS.map(function(p){
+ return '<div class="pick"><img src="'+p.img+'" alt="'+p.name+'"><div><h3>'+p.name+'</h3><p>'+p.note+' · '+fmt(p.price)+'</p></div>'+
+ '<div class="qty"><button data-pick="'+p.id+'" data-d="-1" aria-label="Remove '+p.name+'">−</button><b id="q-'+p.id+'">0</b>'+
+ '<button data-pick="'+p.id+'" data-d="1" aria-label="Add '+p.name+'">+</button></div></div>';
+}).join("");
+
+function builderState(){
+ var pieces=0,total=sizeBase;
+ PICKS.forEach(function(p){pieces+=pickQty[p.id]*p.pieces;total+=pickQty[p.id]*p.price});
+ return {pieces:pieces,total:pieces?total:0};
+}
+function renderBuilder(){
+ PICKS.forEach(function(p){
+  $("#q-"+p.id).textContent=pickQty[p.id];
+  var el=$(p.plate),q=pickQty[p.id];
+  el.style.opacity=q?1:.12;
+  el.style.transform="scale("+(q?(.72+Math.min(q,5)*.11):.6)+") rotate("+((q-1)*4)+"deg)";
+ });
+ var s=builderState();
+ $("#pieceCount").textContent=s.pieces;
+ $("#builderTotal").textContent=fmt(s.total);
+ $("#builderMsg").textContent=s.pieces===0?"Add at least one piece to begin.":
+  s.pieces<=sizePc?("Perfect for the "+sizePc+" pc platter — "+(sizePc-s.pieces)+" pc of room left."):
+  ("Generous — "+(s.pieces-sizePc)+" pc over the "+sizePc+" pc size. The master approves.");
+}
+$("#picks").addEventListener("click",function(e){
+ var b=e.target.closest("[data-pick]");if(!b)return;
+ var id=b.dataset.pick;
+ pickQty[id]=Math.max(0,Math.min(8,pickQty[id]+Number(b.dataset.d)));
+ renderBuilder();
+});
+$("#sizes").addEventListener("click",function(e){
+ var b=e.target.closest(".chip");if(!b)return;
+ document.querySelectorAll("#sizes .chip").forEach(function(c){c.classList.remove("on")});
+ b.classList.add("on");sizePc=Number(b.dataset.size);sizeBase=Number(b.dataset.base);
+ renderBuilder();
+});
+renderBuilder();
+$("#addPlatter").onclick=function(){
+ var s=builderState();
+ if(!s.pieces){toast("Add a few pieces first");return}
+ var detail=PICKS.filter(function(p){return pickQty[p.id]>0})
+   .map(function(p){return pickQty[p.id]+"× "+p.name}).join(", ");
+ addToCart({id:"custom-"+Date.now(),name:"Custom Platter · "+s.pieces+" pc",desc:detail,img:"__IMG0__",price:s.total});
+};
+
+/* ---------- cart ---------- */
+var toastTimer;
+function toast(msg){
+ var t=$("#toast");t.textContent=msg;t.classList.add("on");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},2600);
+}
+function addToCart(item){
+ if(cart[item.id])cart[item.id].qty++;
+ else cart[item.id]={item:item,qty:1};
+ renderCart();toast(item.name+" added to cart");
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-add]");if(!b)return;
+ var m=MENU.find(function(x){return x.id===b.dataset.add});
+ if(m)addToCart(m);
+});
+function renderCart(){
+ var ids=Object.keys(cart),count=0,total=0;
+ ids.forEach(function(id){count+=cart[id].qty;total+=cart[id].qty*cart[id].item.price});
+ $("#cartCount").textContent=count;
+ $("#cartTotal").textContent=fmt(total);
+ $("#items").innerHTML=ids.length?ids.map(function(id){
+  var c=cart[id];
+  return '<div class="item"><img src="'+c.item.img+'" alt=""><div><h4>'+c.item.name+'</h4><p>'+fmt(c.item.price)+'</p></div>'+
+  '<div class="qty"><button data-cart="'+id+'" data-d="-1" aria-label="Decrease">−</button><b>'+c.qty+'</b>'+
+  '<button data-cart="'+id+'" data-d="1" aria-label="Increase">+</button></div></div>';
+ }).join(""):'<div class="empty">Your cart is empty.<br>Add something from the menu, or build a platter.</div>';
+}
+$("#items").addEventListener("click",function(e){
+ var b=e.target.closest("[data-cart]");if(!b)return;
+ var id=b.dataset.cart;
+ cart[id].qty+=Number(b.dataset.d);
+ if(cart[id].qty<=0)delete cart[id];
+ renderCart();
+});
+renderCart();
+function setDrawer(on){
+ $("#drawer").classList.toggle("on",on);
+ $("#scrim").classList.toggle("on",on);
+}
+$("#openCart").onclick=function(){setDrawer(true)};
+$("#closeCart").onclick=function(){setDrawer(false)};
+$("#scrim").onclick=function(){setDrawer(false)};
+addEventListener("keydown",function(e){if(e.key==="Escape")setDrawer(false)});
+$("#checkout").onclick=function(){
+ if(!Object.keys(cart).length){toast("Your cart is empty");return}
+ cart={};renderCart();setDrawer(false);
+ toast("Demo order placed — the counter is preparing your platter.");
+};
+
+/* ---------- reservation preview ---------- */
+$("#resForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("#rName").value.trim(),date=$("#rDate").value;
+ if(!name||!date)return;
+ var pretty=new Date(date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ var box=$("#resConfirm");
+ box.textContent="Reservation preview for "+name+" — "+$("#rGuests").value+", "+pretty+" at "+$("#rTime").value+", chef's counter, Commander City. (Demo only — nothing was sent.)";
+ box.classList.add("on");
+});
+</script>
+<script src="imgs0.js"></script><script src="imgs1.js"></script><script src="imgs2.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
